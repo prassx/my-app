@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-rozha), "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: var(--font-hind), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-paper: #fbf7ef;
+  --color-paper-2: #f3ead8;
+  --color-ink: #17233f;
+  --color-ink-2: #44506b;
+  --color-ink-3: #6b7590;
+  --color-line: #e4d9c2;
+  --color-kesar: #d9541e;
+  --color-kesar-dark: #b3420f;
+  --color-kesar-soft: #fdebe0;
+  --color-neem: #1f7a4d;
+  --color-neem-soft: #e2f3ea;
+  --color-haldi: #a8700a;
+  --color-haldi-soft: #fdf1d6;
+  --color-sindoor: #c02626;
+  --color-sindoor-soft: #fde4e4;
+  --color-neel: #1d4e89;
+  --color-neel-soft: #e3edf8;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: var(--color-kesar);
+    color: #fff;
+  }
+}
+
+/* faint ledger grid used behind hero and section headers */
+.paper-grid {
+  background-image: radial-gradient(rgba(23, 35, 63, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* rubber-stamp status badge */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  padding: 0.12rem 0.55rem;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  transform: rotate(-2deg);
+  background: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+}
+
+/* leaflet markers */
+.ss-pin {
+  background: transparent !important;
+  border: 0 !important;
+}
+.ss-pin-dot {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 3px solid #fff;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(23, 35, 63, 0.25);
+}
+.ss-pin-dot.critical {
+  box-shadow:
+    0 0 0 6px rgba(192, 38, 38, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.ss-pin-pick {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: #d9541e;
+  border: 4px solid #fff;
+  box-shadow:
+    0 0 0 7px rgba(217, 84, 30, 0.25),
+    0 3px 8px rgba(0, 0, 0, 0.4);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(23, 35, 63, 0.25);
+}
+.leaflet-popup-content {
+  margin: 10px 12px;
+  font-family: var(--font-sans);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

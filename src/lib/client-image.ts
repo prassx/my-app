@@ -1,0 +1,29 @@
+/**
+ * Shrinks a camera photo in the browser before upload so that a 6 MB phone
+ * picture travels as a ~250 KB JPEG. Falls back to the original file.
+ */
+export async function compressImage(file: File, maxDim = 1600, quality = 0.82): Promise<Blob> {
+  if (file.size < 300 * 1024) return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+    const w = Math.max(1, Math.round(bitmap.width * scale));
+    const h = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("no 2d context");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", quality),
+    );
+    if (!blob) throw new Error("encode failed");
+    return blob;
+  } catch {
+    return file;
+  }
+}
